@@ -161,4 +161,9 @@ tail -f /volume1/HDD1/minidlna/var/log/minidlna.log
 Источник: пакет `minidlna-1.1.5-2.armadaxp.spk` от Nimloth (synology.nimloth.pl), 2016 г.  
 Бинарник скомпилирован для Marvell Armada XP (armv7l, ARM EABI5) — подходит для DS214+, DS214, DS213+ и других устройств на том же CPU.
 
-SPK-файлы не хранятся в репозитории (бинарные, >5 МБ).
+SPK-файлы не хранятся в репозитории (бинарные, >5 МБ) — доступны в [Releases](../../releases).
+
+## Лицензия
+
+MiniDLNA распространяется под лицензией [GNU GPL v2](LICENSE).  
+Исходный код MiniDLNA: https://sourceforge.net/projects/minidlna/
