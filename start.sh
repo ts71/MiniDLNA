@@ -7,7 +7,7 @@ if [ -f "$PID" ]; then
     # kill -0 проверяет только существование PID, не принадлежность процесса —
     # после перезагрузки тот же PID может принадлежать другому процессу.
     # Дополнительно проверяем cmdline, чтобы убедиться что это именно minidlnad.
-    if kill -0 "$OLDPID" 2>/dev/null && grep -q minidlna /proc/$OLDPID/cmdline 2>/dev/null; then
+    if [ -d "/proc/$OLDPID" ] && grep -q minidlna /proc/$OLDPID/cmdline 2>/dev/null; then
         exit 0
     fi
     rm -f "$PID"
