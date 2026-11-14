@@ -1,3 +1,4 @@
 *.spk
 CLAUDE.md
+.claude/
 _credentials.md

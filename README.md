@@ -32,6 +32,7 @@ DSM 7 блокирует установку через Package Center пакет
 | `minidlna.conf` | **Рабочий конфиг** — адаптирован под DS214+: правильные пути, сетевой интерфейс `bond0` |
 | `minidlna.conf.orig` | **Оригинальный конфиг** из пакета Nimloth — содержит пути для Package Center (`/volume1/@appstore/minidlna/`) и интерфейс `eth0` |
 | `start.sh` | Стартовый скрипт (идемпотентный — не запускает второй экземпляр) |
+| `minidlna_ctl` | Скрипт управления `start\|stop\|restart\|status` — обёртка над `start.sh` (на NAS не задаётся при установке — скопировать вручную, см. «Управление») |
 
 ## Изменения в конфиге относительно оригинала
 
@@ -41,7 +42,7 @@ DSM 7 блокирует установку через Package Center пакет
 | `db_dir` | `/volume1/@appstore/minidlna/var/cache` | `/volume1/HDD1/minidlna/var/cache` |
 | `log_dir` | `/volume1/@appstore/minidlna/var/log` | `/volume1/HDD1/minidlna/var/log` |
 | `media_dir` фильмы | `04_FILMS/01 Художественные` и др. | `04_FILMS/01_ФИЛЬМЫ` и др. (реальные имена папок) |
-| `album_art_names` | без `Front.jpg/front.jpg` | добавлены `Front.jpg/front.jpg` |
+| `album_art_names` | с `Thumb.jpg/thumb.jpg`, без `Front.jpg/front.jpg` | `Thumb.jpg/thumb.jpg` заменены на `Front.jpg/front.jpg` |
 
 ## Структура на NAS
 
@@ -55,7 +56,8 @@ DSM 7 блокирует установку через Package Center пакет
 │   ├── cache/              # БД MiniDLNA (files.db)
 │   ├── log/minidlna.log    # лог
 │   └── run/minidlna.pid    # PID-файл
-└── start.sh                # скрипт запуска
+├── start.sh                # скрипт запуска
+└── minidlna_ctl            # (опционально) управление start/stop/restart/status
 ```
 
 ## Установка
@@ -137,8 +139,26 @@ bash /volume1/HDD1/minidlna/start.sh
 
 ## Управление
 
+### minidlna_ctl (рекомендуется)
+
+Скрипт не входит в базовую установку — скопировать из репозитория на NAS:
+
 ```bash
-# Запуск
+cp minidlna_ctl /volume1/HDD1/minidlna/minidlna_ctl
+chmod 755 /volume1/HDD1/minidlna/minidlna_ctl
+```
+
+```bash
+/volume1/HDD1/minidlna/minidlna_ctl start    # запуск (если уже работает — no-op)
+/volume1/HDD1/minidlna/minidlna_ctl stop     # остановка с эскалацией до SIGKILL
+/volume1/HDD1/minidlna/minidlna_ctl restart
+/volume1/HDD1/minidlna/minidlna_ctl status
+```
+
+### Напрямую
+
+```bash
+# Запуск (идемпотентный — так же запускает Task Scheduler)
 bash /volume1/HDD1/minidlna/start.sh
 
 # Остановка
