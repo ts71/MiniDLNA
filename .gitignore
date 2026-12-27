@@ -1,4 +1,7 @@
 *.spk
 CLAUDE.md
+AGENTS.md
 .claude/
 _credentials.md
+.env
+logs/
